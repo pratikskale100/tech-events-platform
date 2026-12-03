@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Tech Events Platform{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 16px 40px; }
+    nav { padding: 16px 0; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .tag { background: #e8f0fe; padding: 2px 8px; border-radius: 4px; font-size: 14px; }
+    .flash { background: #fff4cc; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/"><strong>Tech Events Platform</strong></a>
+  </nav>
+
+  {% for message in get_flashed_messages() %}
+    <div class="flash">{{ message }}</div>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

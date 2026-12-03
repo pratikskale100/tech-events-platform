@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event["name"] }}{% endblock %}
+
+{% block content %}
+<p><a href="/">&larr; All events</a></p>
+<h1>{{ event["name"] }}</h1>
+<span class="tag">{{ event["category"] }}</span>
+<p>{{ event["description"] }}</p>
+
+<div class="card">
+  <h2>When</h2>
+  <p>{{ event["start_date"] }} to {{ event["end_date"] }}
+     ({{ days }} day{% if days > 1 %}s{% endif %})</p>
+</div>
+
+<div class="card">
+  <h2>Where</h2>
+  <p>{{ event["venue_name"] }}, {{ event["city"] }}</p>
+  <p>Address: {{ event["address"] }}</p>
+</div>
+
+<div class="card">
+  <h2>How to reach</h2>
+  <p>Nearest railway station: {{ event["nearest_station"] }}</p>
+  <p>Nearest airport: {{ event["nearest_airport"] }}</p>
+  <p>{{ event["how_to_reach"] }}</p>
+</div>
+
+<div class="card">
+  <h2>Tickets</h2>
+  <p>Price: {% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}</p>
+  <p>Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
+</div>
+{% endblock %}
