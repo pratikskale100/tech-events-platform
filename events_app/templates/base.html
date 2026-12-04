@@ -1,32 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Tech Events Platform{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 0 16px 40px; }
-    nav { padding: 16px 0; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
-    .card { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    .tag { background: #e8f0fe; padding: 2px 8px; border-radius: 4px; font-size: 14px; }
-    .flash { background: #fff4cc; padding: 8px 12px; border-radius: 6px; margin-bottom: 16px; }
+    body { background: #f6f8fb; }
+    .hero { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 48px 0; }
+    .event-card { transition: transform .15s, box-shadow .15s; }
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.12) !important; }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="/"><strong>Tech Events Platform</strong></a>
-    <span style="float: right;">
-      {% if g.user %}
-                Hi, {{ g.user["name"] }} | <a href="/my-bookings">My bookings</a> | <a href="/logout">Log out</a>
-      {% else %}
-        <a href="/login">Log in</a> | <a href="/register">Sign up</a>
-      {% endif %}
-    </span>
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">Tech Events Platform</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto align-items-md-center">
+          {% if g.user %}
+            <li class="nav-item"><span class="navbar-text me-3">Hi, {{ g.user["name"] }}</span></li>
+            <li class="nav-item"><a class="nav-link" href="/my-bookings">My bookings</a></li>
+            <li class="nav-item"><a class="nav-link" href="/logout">Log out</a></li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="/login">Log in</a></li>
+            <li class="nav-item"><a class="btn btn-primary btn-sm ms-md-2" href="/register">Sign up</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
   </nav>
 
-  {% for message in get_flashed_messages() %}
-    <div class="flash">{{ message }}</div>
-  {% endfor %}
+  {% block hero %}{% endblock %}
 
-  {% block content %}{% endblock %}
+  <main class="container my-4">
+    {% for message in get_flashed_messages() %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
