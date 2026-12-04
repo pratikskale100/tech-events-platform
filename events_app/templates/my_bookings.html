@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}My bookings{% endblock %}
+
+{% block content %}
+<h1>My bookings</h1>
+
+{% for b in bookings %}
+<div class="card">
+  <h2><a href="/event/{{ b['event_id'] }}">{{ b["name"] }}</a></h2>
+  <p>{{ b["start_date"] }} | {{ b["city"] }}</p>
+  <p>Seats booked: {{ b["seats"] }}</p>
+  <p>Booked at: {{ b["booked_at"] }}</p>
+</div>
+{% else %}
+<p>You haven't booked anything yet.</p>
+{% endfor %}
+{% endblock %}

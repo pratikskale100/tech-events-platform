@@ -31,5 +31,20 @@
   <h2>Tickets</h2>
   <p>Price: {% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}</p>
   <p>Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
+
+  {% if seats_left > 0 %}
+    {% if g.user %}
+    <form method="post" action="/event/{{ event['id'] }}/book">
+      <label>Seats
+        <input type="number" name="seats" value="1" min="1" max="5">
+      </label>
+      <button type="submit">Book now</button>
+    </form>
+    {% else %}
+    <p><a href="/login">Log in</a> to book seats.</p>
+    {% endif %}
+  {% else %}
+    <p><strong>Sold out</strong></p>
+  {% endif %}
 </div>
 {% endblock %}

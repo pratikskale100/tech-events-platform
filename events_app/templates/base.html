@@ -14,6 +14,13 @@
 <body>
   <nav>
     <a href="/"><strong>Tech Events Platform</strong></a>
+    <span style="float: right;">
+      {% if g.user %}
+                Hi, {{ g.user["name"] }} | <a href="/my-bookings">My bookings</a> | <a href="/logout">Log out</a>
+      {% else %}
+        <a href="/login">Log in</a> | <a href="/register">Sign up</a>
+      {% endif %}
+    </span>
   </nav>
 
   {% for message in get_flashed_messages() %}
