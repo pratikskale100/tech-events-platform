@@ -47,22 +47,31 @@
       <div class="card-body">
         <h5 class="card-title">Tickets</h5>
         <p class="fs-4 fw-bold mb-1">
-          {% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}
+          {% if event["ticket_price"] is none %}See official site
+          {% elif event["ticket_price"] == 0 %}Free
+          {% else %}Rs. {{ event["ticket_price"] }}{% endif %}
         </p>
-        <p class="text-muted">Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
 
-        {% if seats_left > 0 %}
-          {% if g.user %}
-          <form method="post" action="/event/{{ event['id'] }}/book">
-            <label class="form-label" for="seats">Seats</label>
-            <input class="form-control mb-3" type="number" id="seats" name="seats" value="1" min="1" max="5">
-            <button class="btn btn-primary w-100" type="submit">Book now</button>
-          </form>
+        {% if event["booking_enabled"] %}
+          <p class="text-muted">Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
+          {% if seats_left > 0 %}
+            {% if g.user %}
+            <form method="post" action="/event/{{ event['id'] }}/book">
+              <label class="form-label" for="seats">Seats</label>
+              <input class="form-control mb-3" type="number" id="seats" name="seats" value="1" min="1" max="5">
+              <button class="btn btn-primary w-100" type="submit">Book now</button>
+            </form>
+            {% else %}
+            <a class="btn btn-primary w-100" href="/login">Log in to book</a>
+            {% endif %}
           {% else %}
-          <a class="btn btn-primary w-100" href="/login">Log in to book</a>
+            <span class="badge text-bg-danger">Sold out</span>
           {% endif %}
+        {% elif event["website"] %}
+          <a class="btn btn-primary w-100" href="{{ event['website'] }}" target="_blank" rel="noopener noreferrer">Register on the official website</a>
+          <p class="small text-muted mt-2 mb-0">Tickets are sold by the organizer, not by this site.</p>
         {% else %}
-          <span class="badge text-bg-danger">Sold out</span>
+          <p class="text-muted mb-0">Registration details are not available yet.</p>
         {% endif %}
       </div>
     </div>

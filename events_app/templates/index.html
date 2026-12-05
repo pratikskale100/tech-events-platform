@@ -26,8 +26,12 @@
         </div>
       </div>
       <div class="card-footer bg-white border-0 d-flex justify-content-between">
-        <strong>{% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}</strong>
-        <span class="text-muted small">{{ event["total_seats"] }} seats</span>
+        <strong>
+          {% if event["ticket_price"] is none %}See official site
+          {% elif event["ticket_price"] == 0 %}Free
+          {% else %}Rs. {{ event["ticket_price"] }}{% endif %}
+        </strong>
+        {% if event["booking_enabled"] %}<span class="text-muted small">{{ event["total_seats"] }} seats</span>{% endif %}
       </div>
     </div>
   </div>
