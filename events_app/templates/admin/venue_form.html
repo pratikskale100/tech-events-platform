@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add venue{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Add venue</h1>
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Venue name</label>
+              <input class="form-control" name="name" value="{{ form.get('name', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">City</label>
+              <input class="form-control" name="city" value="{{ form.get('city', '') }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address</label>
+              <input class="form-control" name="address" value="{{ form.get('address', '') }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nearest railway station</label>
+              <input class="form-control" name="nearest_station" value="{{ form.get('nearest_station', '') }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nearest airport</label>
+              <input class="form-control" name="nearest_airport" value="{{ form.get('nearest_airport', '') }}">
+            </div>
+            <div class="col-12">
+              <label class="form-label">How to reach</label>
+              <textarea class="form-control" name="how_to_reach" rows="3">{{ form.get('how_to_reach', '') }}</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Latitude (for the map, optional)</label>
+              <input class="form-control" name="latitude" value="{{ form.get('latitude', '') }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Longitude (for the map, optional)</label>
+              <input class="form-control" name="longitude" value="{{ form.get('longitude', '') }}">
+            </div>
+          </div>
+          <button class="btn btn-primary mt-4" type="submit">Save venue</button>
+          <a class="btn btn-link mt-4" href="/admin">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

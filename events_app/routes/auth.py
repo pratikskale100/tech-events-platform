@@ -1,6 +1,6 @@
 import functools
 from flask import (Blueprint, render_template, request, redirect,
-                   url_for, session, flash, g)
+                   url_for, session, flash, g, abort)
 from werkzeug.security import generate_password_hash, check_password_hash
 from ..db import get_db
 bp = Blueprint("auth", __name__)
@@ -79,5 +79,16 @@ def login_required(view):
         if g.user is None:
             flash("Please log in first.")
             return redirect(url_for("auth.login"))
+        return view(*args, **kwargs)
+    return wrapped
+
+def admin_required(view):
+    @functools.wraps(view)
+    def wrapped(*args, **kwargs):
+        if g.user is None:
+            flash("Please log in first.")
+            return redirect(url_for("auth.login"))
+        if not g.user["is_admin"]:
+            abort(403)
         return view(*args, **kwargs)
     return wrapped

@@ -2,49 +2,70 @@
 
 {% block title %}{{ event["name"] }}{% endblock %}
 
+{% block hero %}
+<div class="hero">
+  <div class="container">
+    <a class="text-white-50 text-decoration-none" href="/">&larr; All events</a>
+    <h1 class="display-6 fw-bold mt-2">{{ event["name"] }}</h1>
+    <span class="badge text-bg-light">{{ event["category"] }}</span>
+    <p class="lead mt-3 mb-0">{{ event["description"] }}</p>
+  </div>
+</div>
+{% endblock %}
+
 {% block content %}
-<p><a href="/">&larr; All events</a></p>
-<h1>{{ event["name"] }}</h1>
-<span class="tag">{{ event["category"] }}</span>
-<p>{{ event["description"] }}</p>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">When</h5>
+        <p class="mb-0">{{ event["start_date"] }} to {{ event["end_date"] }}
+          ({{ days }} day{% if days > 1 %}s{% endif %})</p>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>When</h2>
-  <p>{{ event["start_date"] }} to {{ event["end_date"] }}
-     ({{ days }} day{% if days > 1 %}s{% endif %})</p>
-</div>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Where</h5>
+        <p class="mb-1">{{ event["venue_name"] }}, {{ event["city"] }}</p>
+        <p class="mb-0 text-muted">{{ event["address"] }}</p>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>Where</h2>
-  <p>{{ event["venue_name"] }}, {{ event["city"] }}</p>
-  <p>Address: {{ event["address"] }}</p>
-</div>
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">How to reach</h5>
+        <p class="mb-1"><strong>Nearest railway station:</strong> {{ event["nearest_station"] }}</p>
+        <p class="mb-1"><strong>Nearest airport:</strong> {{ event["nearest_airport"] }}</p>
+        <p class="mb-0">{{ event["how_to_reach"] }}</p>
+      </div>
+    </div>
+  </div>
 
-<div class="card">
-  <h2>How to reach</h2>
-  <p>Nearest railway station: {{ event["nearest_station"] }}</p>
-  <p>Nearest airport: {{ event["nearest_airport"] }}</p>
-  <p>{{ event["how_to_reach"] }}</p>
-</div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Tickets</h5>
+        <p class="fs-4 fw-bold mb-1">
+          {% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}
+        </p>
+        <p class="text-muted">Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
 
-<div class="card">
-  <h2>Tickets</h2>
-  <p>Price: {% if event["ticket_price"] == 0 %}Free{% else %}Rs. {{ event["ticket_price"] }}{% endif %}</p>
-  <p>Seats left: {{ seats_left }} of {{ event["total_seats"] }}</p>
-
-  {% if seats_left > 0 %}
-    {% if g.user %}
-    <form method="post" action="/event/{{ event['id'] }}/book">
-      <label>Seats
-        <input type="number" name="seats" value="1" min="1" max="5">
-      </label>
-      <button type="submit">Book now</button>
-    </form>
-    {% else %}
-    <p><a href="/login">Log in</a> to book seats.</p>
-    {% endif %}
-  {% else %}
-    <p><strong>Sold out</strong></p>
-  {% endif %}
+        {% if seats_left > 0 %}
+          {% if g.user %}
+          <form method="post" action="/event/{{ event['id'] }}/book">
+            <label class="form-label" for="seats">Seats</label>
+            <input class="form-control mb-3" type="number" id="seats" name="seats" value="1" min="1" max="5">
+            <button class="btn btn-primary w-100" type="submit">Book now</button>
+          </form>
+          {% else %}
+          <a class="btn btn-primary w-100" href="/login">Log in to book</a>
+          {% endif %}
+        {% else %}
+          <span class="badge text-bg-danger">Sold out</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}

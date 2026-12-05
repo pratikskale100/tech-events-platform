@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Add event{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Add event</h1>
+        {% if not venues %}
+        <div class="alert alert-warning">Add a venue first. <a href="/admin/venues/new">Add venue</a></div>
+        {% endif %}
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Event name</label>
+              <input class="form-control" name="name" value="{{ form.get('name', '') }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description (write your own)</label>
+              <textarea class="form-control" name="description" rows="3">{{ form.get('description', '') }}</textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Category</label>
+              <select class="form-select" name="category">
+                {% for c in ["AI", "Cloud", "Web", "Data", "Cybersecurity", "IoT", "Startup", "Other"] %}
+                <option value="{{ c }}" {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Venue</label>
+              <select class="form-select" name="venue_id" required>
+                {% for v in venues %}
+                <option value="{{ v['id'] }}" {% if form.get('venue_id') == v['id']|string %}selected{% endif %}>{{ v["name"] }}, {{ v["city"] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Start date</label>
+              <input class="form-control" type="date" name="start_date" value="{{ form.get('start_date', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">End date</label>
+              <input class="form-control" type="date" name="end_date" value="{{ form.get('end_date', '') }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ticket price (0 for free)</label>
+              <input class="form-control" type="number" min="0" name="ticket_price" value="{{ form.get('ticket_price', '0') }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Total seats</label>
+              <input class="form-control" type="number" min="1" name="total_seats" value="{{ form.get('total_seats', '') }}" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Official website (link to the real event page)</label>
+              <input class="form-control" name="website" value="{{ form.get('website', '') }}" placeholder="https://">
+            </div>
+          </div>
+          <button class="btn btn-primary mt-4" type="submit">Save event</button>
+          <a class="btn btn-link mt-4" href="/admin">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -3,11 +3,25 @@
 {% block title %}Log in{% endblock %}
 
 {% block content %}
-<h1>Log in</h1>
-<form method="post">
-  <p><label>Email<br><input type="email" name="email" required></label></p>
-  <p><label>Password<br><input type="password" name="password" required></label></p>
-  <p><button type="submit">Log in</button></p>
-</form>
-<p>New here? <a href="/register">Sign up</a></p>
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-3">Log in</h2>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" type="email" id="email" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control" type="password" id="password" name="password" required>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Log in</button>
+        </form>
+        <p class="mt-3 mb-0 text-center">New here? <a href="/register">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
